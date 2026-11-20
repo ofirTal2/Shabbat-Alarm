@@ -1,0 +1,49 @@
+# ShabbatAlarm
+
+An Android alarm clock for religious Jews.
+
+On regular days it works like a normal alarm, with **Stop** and **Snooze**. On **Shabbat and Jewish holidays** (from candle lighting until Havdalah) alarms switch automatically to **no-touch mode**: they ring for a set time and stop by themselves, with no buttons and the screen staying off, so you never need to touch the phone. No-touch mode can also be turned on manually.
+
+## Tabs
+
+- **World Clock**: the current time in cities you choose.
+- **Alarms**: create and manage your alarms. The app opens here.
+- **Zmanim**: today's halachic times for your location, with a short explanation of each one.
+
+## Tech
+
+- **Kotlin** and **Jetpack Compose** (Material 3)
+- **Android**, minimum Android 8.0 (API 26)
+- [KosherJava Zmanim](https://github.com/KosherJava/zmanim) for zmanim and the Jewish calendar (planned)
+- The app is in English. All text is in `strings.xml`, and the layouts support right-to-left (RTL) so Hebrew can be added later.
+
+## How to run
+
+1. Install [Android Studio](https://developer.android.com/studio).
+2. Clone the repo:
+   ```
+   git clone https://github.com/ofirTal2/Shabbat-Alarm.git
+   ```
+3. In Android Studio, choose **File → Open** and select the project folder. Wait for Gradle sync to finish.
+4. Create an emulator in **Device Manager**, or connect a phone with USB debugging turned on.
+5. Click **Run ▶**.
+
+## Status
+
+**Done**
+- [x] Bottom navigation with three tabs (World Clock · Alarms · Zmanim), opening on Alarms
+- [x] Tab bar mirrors automatically in RTL
+- [x] Placeholder screen for each tab
+
+**Planned**
+- [ ] Zmanim screen with KosherJava, with an explanation for each time
+- [ ] Alarms: add, edit, enable and disable; ringing with Stop and Snooze
+- [ ] Automatic no-touch mode on Shabbat and holidays, plus a manual toggle
+- [ ] World Clock screen
+- [ ] Custom colors and theme
+- [ ] Hebrew translation
+- [ ] Calendar tab
+
+---
+
+Built by Ofir Tal using Claude Code as an AI pair programmer. I designed the features, reviewed every change, and tested on the Android emulator.
