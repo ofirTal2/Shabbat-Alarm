@@ -67,17 +67,32 @@ A simple checklist of everything done so far, and what's next.
 - [x] The app remembers your list and its order
 - [x] Shared time format for all tabs (12h / 24h)
 
+## ⏰ Alarms
+How it works:
+- Normal day: rings until you press **Stop** or **Snooze** (5 min)
+- Shabbat / holiday (no-touch): rings **30 seconds** and stops by itself, no buttons, screen off
+- No-touch: rings **once more by itself 5 minutes later** (1 extra ring by default, changeable per alarm)
+
+Steps:
+- [x] **1. Saving alarms**: Room database with an `Alarm` table (time, days, label, on/off, extra rings)
+- [ ] 2. Alarms list: show alarms, on/off switch, swipe to delete
+- [ ] 3. Add / edit an alarm: time, days, label, extra rings
+- [ ] 4. Scheduling: AlarmManager, permissions, set again after restart
+- [ ] 5. Normal ringing: sound + full screen with Stop and Snooze
+- [ ] 6. Shabbat detection: "is it Shabbat or a holiday now?"
+- [ ] 7. No-touch ringing: 30 seconds, stops by itself, extra rings
+- [ ] 8. Manual no-touch switch + settings (ring length, snooze length, number of snoozes)
+
 ## 🧪 Tests
 - [x] Unit tests for times, Shabbat, holidays, 2nd day abroad, cities, saving, rounding and the main list
 - [x] Unit tests for World Clock: time differences, daylight saving, saving the list, Undo
+- [x] Emulator tests for the alarms database (add, edit, delete, sort, on/off)
 
 ## 🔮 Later
 - [ ] Setting to change the candle-lighting minutes
 - [ ] GPS location
 - [ ] Magen Avraham times
 - [ ] Later "Shabbat ends" option (many communities wait longer)
-- [ ] Alarms tab
-- [ ] No-touch Shabbat mode
 - [ ] World Clock: drag to reorder cities
 - [ ] Colors and theme
 - [ ] Hebrew version (כניסת שבת, יציאת שבת…)
