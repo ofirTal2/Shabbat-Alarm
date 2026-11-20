@@ -261,9 +261,20 @@ private fun formatDate(date: LocalDate): String {
     return date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(locale))
 }
 
-/** The Hebrew date in Hebrew letters, the traditional way, e.g. "י׳ כסלו תשפ״ז". */
-private fun formatHebrewDate(date: LocalDate): String =
-    HebrewDateFormatter().apply { isHebrewFormat = true }.format(JewishDate(date))
+/**
+ * The Hebrew date the way English Jewish calendars write it, e.g. "10 Kislev 5787".
+ * (In the Hebrew version we'll use Hebrew letters instead: "י׳ כסלו תשפ״ז".)
+ */
+@Composable
+private fun formatHebrewDate(date: LocalDate): String {
+    val jewishDate = JewishDate(date)
+    return stringResource(
+        R.string.hebrew_date_format,
+        jewishDate.jewishDayOfMonth,
+        HebrewDateFormatter().formatMonth(jewishDate), // e.g. "Kislev", "Adar II"
+        jewishDate.jewishYear,
+    )
+}
 
 @StringRes
 private fun Zman.nameRes(): Int = when (type) {

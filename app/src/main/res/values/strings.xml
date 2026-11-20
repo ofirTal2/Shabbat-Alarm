@@ -34,6 +34,8 @@
     <string name="zmanim_show_all">Show all zmanim</string>
     <string name="zmanim_show_main">Show fewer zmanim</string>
     <string name="zmanim_change_city">Change city</string>
+    <!-- Hebrew date: %1$d = day, %2$s = month, %3$d = year. e.g. "10 Kislev 5787" -->
+    <string name="hebrew_date_format">%1$d %2$s %3$d</string>
 
     <!-- City picker -->
     <string name="city_picker_title">Choose a city</string>

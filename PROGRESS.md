@@ -46,7 +46,7 @@ A simple checklist of everything done so far, and what's next.
 
 ## 📋 Zmanim screen
 - [x] Header: title, city, date
-- [x] Hebrew date in **Hebrew letters** (י׳ כסלו תשפ״ז)
+- [x] Hebrew date the English Jewish way: **10 Kislev 5787** (Hebrew letters come with the Hebrew version)
 - [x] List of names + times
 - [x] Tap a row → its explanation opens
 - [x] **Safe rounding**: "latest" times round down, "earliest" times round up
