@@ -7,7 +7,6 @@
     <string name="tab_zmanim">Zmanim</string>
 
     <!-- Temporary placeholder text, shown until each screen is built -->
-    <string name="placeholder_world_clock">World clocks will appear here</string>
     <string name="placeholder_alarms">Alarms will appear here</string>
 
     <!-- City names (Israel) -->
@@ -25,6 +24,60 @@
     <string name="city_antwerp">Antwerp</string>
     <string name="city_brussels">Brussels</string>
     <string name="city_buenos_aires">Buenos Aires</string>
+
+    <!-- City names (World Clock only) -->
+    <string name="city_chicago">Chicago</string>
+    <string name="city_toronto">Toronto</string>
+    <string name="city_mexico_city">Mexico City</string>
+    <string name="city_sao_paulo">São Paulo</string>
+    <string name="city_berlin">Berlin</string>
+    <string name="city_rome">Rome</string>
+    <string name="city_madrid">Madrid</string>
+    <string name="city_amsterdam">Amsterdam</string>
+    <string name="city_moscow">Moscow</string>
+    <string name="city_kyiv">Kyiv</string>
+    <string name="city_dubai">Dubai</string>
+    <string name="city_mumbai">Mumbai</string>
+    <string name="city_bangkok">Bangkok</string>
+    <string name="city_hong_kong">Hong Kong</string>
+    <string name="city_tokyo">Tokyo</string>
+    <string name="city_sydney">Sydney</string>
+    <string name="city_johannesburg">Johannesburg</string>
+    <string name="city_cairo">Cairo</string>
+
+    <!-- World regions (World Clock "Add city" list) -->
+    <string name="region_israel">Israel</string>
+    <string name="region_america">America</string>
+    <string name="region_europe">Europe</string>
+    <string name="region_asia_pacific">Asia &amp; Pacific</string>
+    <string name="region_africa">Africa</string>
+
+    <!-- World Clock screen -->
+    <string name="world_clock_title">World Clock</string>
+    <string name="world_clock_add_city">Add city</string>
+    <string name="world_clock_remove_city">Remove</string>
+    <string name="world_clock_empty">Tap + to add a city</string>
+    <string name="world_clock_all_added">All cities are already added</string>
+    <!-- %1$s = city name -->
+    <string name="world_clock_city_removed">%1$s removed</string>
+    <string name="world_clock_undo">Undo</string>
+    <!-- Day compared to the phone's day -->
+    <string name="world_clock_today">Today</string>
+    <string name="world_clock_tomorrow">Tomorrow</string>
+    <string name="world_clock_yesterday">Yesterday</string>
+    <!-- %1$s = day ("Today"), %2$s = difference ("7 hrs behind"). e.g. "Today, 7 hrs behind" -->
+    <string name="world_clock_day_and_difference">%1$s, %2$s</string>
+    <string name="world_clock_same_time">same time</string>
+    <!-- %1$s = amount of time, e.g. "7 hrs" or "3 hrs 30 min" -->
+    <string name="world_clock_ahead">%1$s ahead</string>
+    <string name="world_clock_behind">%1$s behind</string>
+    <plurals name="world_clock_hours">
+        <item quantity="one">%d hr</item>
+        <item quantity="other">%d hrs</item>
+    </plurals>
+    <!-- %1$s = hours part ("3 hrs"), %2$d = minutes. e.g. "3 hrs 30 min" -->
+    <string name="world_clock_hours_and_minutes">%1$s %2$d min</string>
+    <string name="world_clock_minutes">%d min</string>
 
     <!-- Zmanim screen -->
     <string name="zmanim_title">Zmanim</string>

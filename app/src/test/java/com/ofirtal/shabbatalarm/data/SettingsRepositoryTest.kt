@@ -6,6 +6,8 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.ofirtal.shabbatalarm.location.Cities
+import com.ofirtal.shabbatalarm.location.WorldClockCities
+import com.ofirtal.shabbatalarm.location.WorldClockCity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -62,6 +64,42 @@ class SettingsRepositoryTest {
     fun showAllZmanimIsSaved() = runBlocking {
         repository.setShowAllZmanim(true)
         assertEquals(true, repository.showAllZmanim.first())
+    }
+
+    private val newYork = WorldClockCities.byId("new_york")!!
+    private val london = WorldClockCities.byId("london")!!
+    private val tokyo = WorldClockCities.byId("tokyo")!!
+
+    @Test
+    fun worldClockStartsWithDefaultCities() = runBlocking {
+        assertEquals(listOf(newYork, london), repository.worldClockCities.first())
+    }
+
+    @Test
+    fun addedCityGoesToTheEnd() = runBlocking {
+        repository.addWorldClockCity(tokyo)
+        assertEquals(listOf(newYork, london, tokyo), repository.worldClockCities.first())
+    }
+
+    @Test
+    fun addingTheSameCityTwiceKeepsOneCopy() = runBlocking {
+        repository.addWorldClockCity(london)
+        assertEquals(listOf(newYork, london), repository.worldClockCities.first())
+    }
+
+    @Test
+    fun undoPutsTheCityBackInItsPlace() = runBlocking {
+        repository.removeWorldClockCity(newYork)
+        assertEquals(listOf(london), repository.worldClockCities.first())
+        repository.addWorldClockCity(newYork, position = 0)
+        assertEquals(listOf(newYork, london), repository.worldClockCities.first())
+    }
+
+    @Test
+    fun removingAllCitiesLeavesAnEmptyListNotTheDefaults() = runBlocking {
+        repository.removeWorldClockCity(newYork)
+        repository.removeWorldClockCity(london)
+        assertEquals(emptyList<WorldClockCity>(), repository.worldClockCities.first())
     }
 
     @Test

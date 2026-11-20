@@ -56,8 +56,20 @@ A simple checklist of everything done so far, and what's next.
 - [x] The app remembers "show all"
 - [x] **City picker**: tap the city name to choose another city (Israel / Abroad groups)
 
+## 🌐 World Clock
+- [x] **26 cities** in 5 regions (Israel, America, Europe, Asia & Pacific, Africa)
+- [x] Starts with New York and London
+- [x] Your phone's time, big, at the top
+- [x] Each city: its time + "Today, 7 hrs behind" (handles half hours, tomorrow/yesterday, daylight saving)
+- [x] Updates by itself exactly when the minute changes
+- [x] **+ button** → add a city, grouped by region
+- [x] **Swipe left** to remove a city, with **Undo**
+- [x] The app remembers your list and its order
+- [x] Shared time format for all tabs (12h / 24h)
+
 ## 🧪 Tests
 - [x] Unit tests for times, Shabbat, holidays, 2nd day abroad, cities, saving, rounding and the main list
+- [x] Unit tests for World Clock: time differences, daylight saving, saving the list, Undo
 
 ## 🔮 Later
 - [ ] Setting to change the candle-lighting minutes
@@ -66,7 +78,7 @@ A simple checklist of everything done so far, and what's next.
 - [ ] Later "Shabbat ends" option (many communities wait longer)
 - [ ] Alarms tab
 - [ ] No-touch Shabbat mode
-- [ ] World Clock tab
+- [ ] World Clock: drag to reorder cities
 - [ ] Colors and theme
 - [ ] Hebrew version (כניסת שבת, יציאת שבת…)
 - [ ] Calendar tab

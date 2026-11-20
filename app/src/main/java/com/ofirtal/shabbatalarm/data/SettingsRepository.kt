@@ -10,6 +10,8 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.ofirtal.shabbatalarm.location.Cities
 import com.ofirtal.shabbatalarm.location.City
+import com.ofirtal.shabbatalarm.location.WorldClockCities
+import com.ofirtal.shabbatalarm.location.WorldClockCity
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
@@ -33,6 +35,8 @@ class SettingsRepository(private val dataStore: DataStore<Preferences>) {
     private object Keys {
         val CITY_ID = stringPreferencesKey("city_id")
         val SHOW_ALL_ZMANIM = booleanPreferencesKey("show_all_zmanim")
+        // Saved as text with commas, e.g. "new_york,london", to keep the order.
+        val WORLD_CLOCK_CITY_IDS = stringPreferencesKey("world_clock_city_ids")
     }
 
     /** All saved settings. If the file can't be read, use empty settings instead of crashing. */
@@ -53,6 +57,42 @@ class SettingsRepository(private val dataStore: DataStore<Preferences>) {
     /** Whether the Zmanim screen shows all zmanim or only the main ones. Default: main only. */
     val showAllZmanim: Flow<Boolean> = preferences.map { preferences ->
         preferences[Keys.SHOW_ALL_ZMANIM] ?: false
+    }
+
+    /** The World Clock cities, in the order the user added them. */
+    val worldClockCities: Flow<List<WorldClockCity>> = preferences.map { preferences ->
+        worldClockCityIds(preferences).mapNotNull { WorldClockCities.byId(it) }
+    }
+
+    /**
+     * Adds a city to the World Clock (if it isn't there already).
+     * @param position Where to put it. null = at the end. Used by "Undo" to put it back in place.
+     */
+    suspend fun addWorldClockCity(city: WorldClockCity, position: Int? = null) {
+        dataStore.edit { preferences ->
+            val ids = worldClockCityIds(preferences).toMutableList()
+            if (city.id !in ids) {
+                ids.add((position ?: ids.size).coerceIn(0, ids.size), city.id)
+                preferences[Keys.WORLD_CLOCK_CITY_IDS] = ids.joinToString(",")
+            }
+        }
+    }
+
+    suspend fun removeWorldClockCity(city: WorldClockCity) {
+        dataStore.edit { preferences ->
+            val ids = worldClockCityIds(preferences) - city.id
+            preferences[Keys.WORLD_CLOCK_CITY_IDS] = ids.joinToString(",")
+        }
+    }
+
+    /**
+     * The saved city ids.
+     * Never saved before (null) = the default cities.
+     * Saved as "" = the user removed them all, so the list is really empty.
+     */
+    private fun worldClockCityIds(preferences: Preferences): List<String> {
+        val saved = preferences[Keys.WORLD_CLOCK_CITY_IDS] ?: return WorldClockCities.DEFAULT_IDS
+        return if (saved.isEmpty()) emptyList() else saved.split(",")
     }
 
     suspend fun setShowAllZmanim(showAll: Boolean) {

@@ -37,13 +37,13 @@ On regular days it works like a normal alarm, with **Stop** and **Snooze**. On *
 - [x] Zmanim screen with KosherJava: today's times, the Hebrew date, and an explanation for each time
 - [x] Main zmanim by default, with a "Show all zmanim" button
 - [x] City picker with 12 built-in cities in Israel and abroad (2nd day of Yom Tov outside Israel), remembered between launches
+- [x] World Clock: 26 cities, live time and difference from your phone, add with +, swipe left to remove (with Undo)
 
 **Planned**
 - [ ] Setting to change the candle-lighting minutes
 - [ ] Use the phone's GPS location for zmanim
 - [ ] Alarms: add, edit, enable and disable; ringing with Stop and Snooze
 - [ ] Automatic no-touch mode on Shabbat and holidays, plus a manual toggle
-- [ ] World Clock screen
 - [ ] Custom colors and theme
 - [ ] Hebrew translation
 - [ ] Calendar tab

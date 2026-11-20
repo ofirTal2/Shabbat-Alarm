@@ -1,6 +1,5 @@
 package com.ofirtal.shabbatalarm.ui.zmanim
 
-import android.text.format.DateFormat
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
@@ -28,8 +27,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -41,13 +38,13 @@ import com.kosherjava.zmanim.hebrewcalendar.JewishDate
 import com.ofirtal.shabbatalarm.R
 import com.ofirtal.shabbatalarm.location.Cities
 import com.ofirtal.shabbatalarm.location.City
+import com.ofirtal.shabbatalarm.ui.common.formatLongDate
+import com.ofirtal.shabbatalarm.ui.common.formatTime
 import com.ofirtal.shabbatalarm.ui.theme.ShabbatAlarmTheme
 import com.ofirtal.shabbatalarm.zmanim.Zman
 import com.ofirtal.shabbatalarm.zmanim.ZmanType
 import java.time.DayOfWeek
 import java.time.LocalDate
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
 
 /**
  * The Zmanim tab. Gets its data from [ZmanimViewModel] and passes it to [ZmanimContent].
@@ -177,7 +174,7 @@ private fun ZmanimHeader(state: ZmanimUiState, onCityClick: () -> Unit) {
             )
         }
         Text(
-            text = formatDate(state.date),
+            text = formatLongDate(state.date),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -220,7 +217,7 @@ private fun ZmanRow(
                 modifier = Modifier.weight(1f),
             )
             Text(
-                text = formatTime(zman),
+                text = formatTime(zman.displayTime),
                 style = MaterialTheme.typography.titleMedium,
             )
             Spacer(Modifier.width(8.dp))
@@ -243,23 +240,6 @@ private fun ZmanRow(
     }
 }
 
-/** The time as text, in 24-hour or 12-hour format, following the phone's setting. */
-@Composable
-private fun formatTime(zman: Zman): String {
-    val locale = LocalConfiguration.current.locales[0]
-    val is24Hour = DateFormat.is24HourFormat(LocalContext.current)
-    // "Hm" = hours and minutes (24h), "hma" = hours, minutes, AM/PM (12h).
-    // getBestDateTimePattern puts them in the right order for the language.
-    val pattern = DateFormat.getBestDateTimePattern(locale, if (is24Hour) "Hm" else "hma")
-    return zman.displayTime.format(DateTimeFormatter.ofPattern(pattern, locale))
-}
-
-/** e.g. "Friday, November 20, 2026", in the phone's language. */
-@Composable
-private fun formatDate(date: LocalDate): String {
-    val locale = LocalConfiguration.current.locales[0]
-    return date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(locale))
-}
 
 /**
  * The Hebrew date the way English Jewish calendars write it, e.g. "10 Kislev 5787".
