@@ -3,60 +3,68 @@ package com.ofirtal.shabbatalarm.zmanim
 import com.kosherjava.zmanim.ZmanimCalendar
 import com.kosherjava.zmanim.hebrewcalendar.JewishCalendar
 import com.kosherjava.zmanim.util.GeoLocation
+import com.ofirtal.shabbatalarm.location.Cities
+import com.ofirtal.shabbatalarm.location.City
 import java.time.Instant
 import java.time.LocalDate
-import java.time.ZoneId
 import java.time.ZonedDateTime
+import java.time.temporal.ChronoUnit
 
-/** The zmanim we show, in the order they happen during the day. */
-enum class ZmanType {
-    ALOS_HASHACHAR,
-    SUNRISE,
-    SOF_ZMAN_SHMA,
-    SOF_ZMAN_TFILA,
-    CHATZOS,
-    MINCHA_GEDOLA,
-    MINCHA_KETANA,
-    PLAG_HAMINCHA,
-    CANDLE_LIGHTING,
-    SUNSET,
-    TZAIS,
-    HAVDALAH,
+/**
+ * The zmanim we show, in the order they happen during the day.
+ *
+ * @property roundUp How to round to whole minutes, to be on the safe side:
+ * "earliest" times (you may start from then) round up, "latest" times (do it by then) round down.
+ */
+enum class ZmanType(val roundUp: Boolean) {
+    ALOS_HASHACHAR(roundUp = true),
+    SUNRISE(roundUp = true),
+    SOF_ZMAN_SHMA(roundUp = false),
+    SOF_ZMAN_TFILA(roundUp = false),
+    CHATZOS(roundUp = false),
+    MINCHA_GEDOLA(roundUp = true),
+    MINCHA_KETANA(roundUp = true),
+    PLAG_HAMINCHA(roundUp = true),
+    CANDLE_LIGHTING(roundUp = false),
+    SUNSET(roundUp = false),
+    TZAIS(roundUp = true),
+    HAVDALAH(roundUp = true),
 }
 
 /** One zman on a given day, e.g. "Sunrise at 06:15". */
-data class Zman(val type: ZmanType, val time: ZonedDateTime)
+data class Zman(val type: ZmanType, val time: ZonedDateTime) {
+    /** The time rounded to a whole minute, the safe way for this zman. Use this for display. */
+    val displayTime: ZonedDateTime
+        get() = time.roundToMinute(up = type.roundUp)
+}
 
-/** Places we can calculate zmanim for. For now only Jerusalem; GPS comes later. */
-object Locations {
-    val JERUSALEM = GeoLocation(
-        "Jerusalem",
-        31.778,     // latitude
-        35.2354,    // longitude
-        754.0,      // elevation in meters
-        ZoneId.of("Asia/Jerusalem"),
-    )
+/** Rounds to a whole minute. A time that is already exact (seconds = 0) stays the same. */
+fun ZonedDateTime.roundToMinute(up: Boolean): ZonedDateTime {
+    val truncated = truncatedTo(ChronoUnit.MINUTES)
+    return if (up && truncated != this) truncated.plusMinutes(1) else truncated
 }
 
 /**
- * Calculates the zmanim for one day, using KosherJava.
+ * Calculates the zmanim for one day in one city, using KosherJava.
  *
  * Plain Kotlin with no Android code, so it can be tested with normal JUnit tests.
  * Shema and Tefila use the opinion of the GRA.
+ *
+ * @param candleLightingMinutes Defaults to the city's custom. Lets a future setting override it.
  */
 class ZmanimCalculator(
-    private val location: GeoLocation = Locations.JERUSALEM,
-    private val inIsrael: Boolean = true,
-    // Jerusalem custom is 40 minutes before sunset; most other places use 18.
-    private val candleLightingMinutes: Double = 40.0,
+    private val city: City = Cities.DEFAULT,
+    private val candleLightingMinutes: Int = city.candleLightingMinutes,
 ) {
+    private val location: GeoLocation = city.toGeoLocation()
 
     fun zmanimFor(date: LocalDate): List<Zman> {
         val calendar = ZmanimCalendar(location).apply {
             localDate = date
-            candleLightingOffset = candleLightingMinutes
+            candleLightingOffset = candleLightingMinutes.toDouble()
         }
-        val jewishCalendar = JewishCalendar(date).apply { inIsrael = this@ZmanimCalculator.inIsrael }
+        // inIsrael decides if holidays have a second day.
+        val jewishCalendar = JewishCalendar(date).apply { inIsrael = city.inIsrael }
 
         // Candle lighting before sunset only on a regular day before Shabbat/Yom Tov.
         // (When Yom Tov is followed by Shabbat or the other way around,

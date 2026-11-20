@@ -9,5 +9,69 @@
     <!-- Temporary placeholder text, shown until each screen is built -->
     <string name="placeholder_world_clock">World clocks will appear here</string>
     <string name="placeholder_alarms">Alarms will appear here</string>
-    <string name="placeholder_zmanim">Zmanim will appear here</string>
+
+    <!-- City names (Israel) -->
+    <string name="city_jerusalem">Jerusalem</string>
+    <string name="city_tel_aviv">Tel Aviv</string>
+    <string name="city_haifa">Haifa</string>
+    <string name="city_beer_sheva">Be\'er Sheva</string>
+
+    <!-- City names (abroad) -->
+    <string name="city_new_york">New York</string>
+    <string name="city_los_angeles">Los Angeles</string>
+    <string name="city_miami">Miami</string>
+    <string name="city_london">London</string>
+    <string name="city_paris">Paris</string>
+    <string name="city_antwerp">Antwerp</string>
+    <string name="city_brussels">Brussels</string>
+    <string name="city_buenos_aires">Buenos Aires</string>
+
+    <!-- Zmanim screen -->
+    <string name="zmanim_title">Zmanim</string>
+    <string name="zmanim_subtitle">Halachic times for today</string>
+    <string name="zmanim_show_explanation">Show explanation</string>
+    <string name="zmanim_hide_explanation">Hide explanation</string>
+    <string name="zmanim_show_all">Show all zmanim</string>
+    <string name="zmanim_show_main">Show fewer zmanim</string>
+    <string name="zmanim_change_city">Change city</string>
+
+    <!-- City picker -->
+    <string name="city_picker_title">Choose a city</string>
+    <string name="city_group_israel">Israel</string>
+    <string name="city_group_abroad">Abroad</string>
+
+    <!-- Zman names: common English first, so non-Hebrew speakers understand.
+         The Hebrew term in brackets only where English speakers often use it. -->
+    <string name="zman_alos_name">Dawn (Alot HaShachar)</string>
+    <string name="zman_sunrise_name">Sunrise</string>
+    <string name="zman_shma_name">Latest Shema</string>
+    <string name="zman_tfila_name">Latest Shacharit</string>
+    <string name="zman_chatzos_name">Midday (Chatzot)</string>
+    <string name="zman_mincha_gedola_name">Earliest Mincha (Mincha Gedola)</string>
+    <string name="zman_mincha_ketana_name">Mincha Ketana</string>
+    <string name="zman_plag_name">Plag HaMincha</string>
+    <!-- Two strings with the same English text on purpose:
+         in Hebrew they will differ (כניסת שבת / כניסת החג). -->
+    <string name="zman_candle_lighting_shabbat_name">Candle lighting</string>
+    <string name="zman_candle_lighting_holiday_name">Candle lighting</string>
+    <string name="zman_sunset_name">Sunset</string>
+    <string name="zman_tzais_name">Nightfall (Tzeit HaKochavim)</string>
+    <!-- Hebrew later: יציאת שבת / יציאת החג -->
+    <string name="zman_shabbat_ends_name">Shabbat ends</string>
+    <string name="zman_holiday_ends_name">Holiday ends</string>
+
+    <!-- Zman explanations. A "halachic hour" is 1/12 of the time from sunrise to sunset. -->
+    <string name="zman_alos_explanation">The first light of dawn, when the sun is 16.1° below the horizon. Halachically, the day begins now.</string>
+    <string name="zman_sunrise_explanation">The sun rises over the horizon (calculated at sea level). The best time to start the Shacharit Amidah.</string>
+    <string name="zman_shma_explanation">The latest time to say the morning Shema: 3 halachic hours after sunrise, according to the GRA. A halachic hour is 1/12 of the daytime.</string>
+    <string name="zman_tfila_explanation">The latest time to pray Shacharit: 4 halachic hours after sunrise, according to the GRA.</string>
+    <string name="zman_chatzos_explanation">Halachic midday, exactly halfway between sunrise and sunset.</string>
+    <string name="zman_mincha_gedola_explanation">The earliest time to pray Mincha: half a halachic hour after midday.</string>
+    <string name="zman_mincha_ketana_explanation">The preferred time to pray Mincha: 2½ halachic hours before sunset.</string>
+    <string name="zman_plag_explanation">1¼ halachic hours before sunset. Some accept Shabbat or pray Maariv early from this time.</string>
+    <!-- %1$d = minutes before sunset, e.g. 40 -->
+    <string name="zman_candle_lighting_explanation">Light Shabbat or holiday candles by this time: %1$d minutes before sunset, the custom in this city.</string>
+    <string name="zman_sunset_explanation">The sun sets below the horizon (calculated at sea level). Pray Mincha before this time.</string>
+    <string name="zman_tzais_explanation">Three medium stars are visible, when the sun is 8.5° below the horizon. The new halachic day begins.</string>
+    <string name="zman_havdalah_explanation">Shabbat or the holiday ends at nightfall. Many communities wait longer. Follow your local custom.</string>
 </resources>

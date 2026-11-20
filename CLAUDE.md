@@ -12,6 +12,7 @@ I'm a student and a **beginner**. In my degree I've learned C++, Python, and Jav
 - **Plan before coding.** For anything bigger than a one-line fix, describe the plan (which files, which classes, why) and wait for my OK.
 - **Make small changes.** One feature or one step at a time, so each change builds and can be tested on its own. Prefer several small commits over one big one.
 - **Explain your choices.** When you pick an API, library, or pattern, say briefly *why* and what the alternative was. Point out Android-specific gotchas (permissions, background limits, lifecycle).
+- **Keep [PROGRESS.md](PROGRESS.md) up to date.** It's my checklist of what's done and what's next, in short, simple phrases. Tick items and add new ones in the same commit as the work.
 - **Don't add libraries without asking.** Say what it is for and why the built-in option isn't enough.
 
 ## Environment
@@ -50,6 +51,7 @@ Bottom navigation with three tabs (a fourth **Calendar** tab may be added later 
 ## Code rules
 
 - **No hard-coded user-facing text.** Every string goes in `res/values/strings.xml` and is read with `stringResource(...)` / `getString(...)`. The app is English now; Hebrew (`values-iw`) will be added later.
+- **English text is for non-Hebrew speakers.** Use the common English wording that English-speaking Jews use (e.g. "Candle lighting", "Shabbat ends", "Midday (Chatzot)"), not transliterated Israeli Hebrew ("Knisat Shabbat"). Add a Hebrew term in brackets only where English speakers commonly use it. The Hebrew wording (כניסת שבת, יציאת שבת…) goes in the Hebrew version. When the Hebrew version needs different words for cases that are the same in English, keep separate string keys anyway.
 - **RTL-ready layouts.** `android:supportsRtl="true"` is already set. In Compose use `start`/`end` (never `left`/`right`) for padding and alignment, and use `AutoMirrored` icons for directional icons (arrows, back).
 - Format times and dates with locale-aware APIs (`java.time` + `DateTimeFormatter.ofLocalizedTime`), not hand-built strings.
 - Keep halachic/calendar logic out of composables — put it in plain Kotlin classes so it can be unit-tested with JUnit (`app/src/test`).

@@ -1,0 +1,72 @@
+# Progress
+
+A simple checklist of everything done so far, and what's next.
+
+## 🛠️ Setup
+- [x] Looked at the empty Android Studio project
+- [x] Wrote **CLAUDE.md**: notes for Claude about the app and how I learn
+- [x] Connected the folder to GitHub (private repo)
+- [x] Wrote **README.md**
+
+## 📱 Bottom navigation (3 tabs)
+- [x] 3 tab icons: clock, alarm, sunrise
+- [x] Tab names in `strings.xml`
+- [x] `AppTab` list: World Clock, Alarms, Zmanim
+- [x] An empty screen for each tab
+- [x] The bottom bar
+- [x] The app opens on **Alarms**
+- [x] Rotating the phone keeps the same tab
+- [x] Back → Alarms → exit
+- [x] The bar flips in Hebrew (RTL)
+
+## 🌅 Zmanim: the "brain"
+- [x] Added the **KosherJava** library
+- [x] `ZmanimCalculator`: gives the day's times
+- [x] GRA opinion for Shema and Shacharit
+- [x] Candle lighting only before Shabbat or a holiday
+- [x] "Shabbat ends" only at the end of Shabbat or a holiday
+- [x] Sunrise and sunset at sea level, so everything matches
+
+## 🌍 Cities
+- [x] **12 cities**: 4 in Israel, 8 abroad
+- [x] Each city has coordinates, time zone, Israel/abroad, and candle-lighting minutes
+- [x] Outside Israel: 2nd day of Yom Tov
+- [x] Times show in the **city's** time zone
+
+## 💾 Saving settings
+- [x] Added **DataStore**
+- [x] `SettingsRepository`: saves the city and the "show all" choice
+- [x] Unknown city → Jerusalem (no crash)
+
+## 🧠 ViewModel
+- [x] Added the **ViewModel** libraries
+- [x] Updated the lifecycle libraries to 2.11.0
+- [x] `ZmanimViewModel`: prepares the data for the screen
+- [x] "Today" is today in the **city's** time zone
+
+## 📋 Zmanim screen
+- [x] Header: title, city, date
+- [x] Hebrew date in **Hebrew letters** (י׳ כסלו תשפ״ז)
+- [x] List of names + times
+- [x] Tap a row → its explanation opens
+- [x] **Safe rounding**: "latest" times round down, "earliest" times round up
+- [x] 12-hour / 24-hour, following the phone's setting
+- [x] Names in **plain English** ("Candle lighting", "Shabbat ends", "Midday (Chatzot)")
+- [x] Main zmanim only, with a **"Show all zmanim"** button
+- [x] The app remembers "show all"
+- [x] **City picker**: tap the city name to choose another city (Israel / Abroad groups)
+
+## 🧪 Tests
+- [x] Unit tests for times, Shabbat, holidays, 2nd day abroad, cities, saving, rounding and the main list
+
+## 🔮 Later
+- [ ] Setting to change the candle-lighting minutes
+- [ ] GPS location
+- [ ] Magen Avraham times
+- [ ] Later "Shabbat ends" option (many communities wait longer)
+- [ ] Alarms tab
+- [ ] No-touch Shabbat mode
+- [ ] World Clock tab
+- [ ] Colors and theme
+- [ ] Hebrew version (כניסת שבת, יציאת שבת…)
+- [ ] Calendar tab

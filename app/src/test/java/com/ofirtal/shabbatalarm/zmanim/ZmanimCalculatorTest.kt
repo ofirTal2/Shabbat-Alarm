@@ -1,6 +1,7 @@
 package com.ofirtal.shabbatalarm.zmanim
 
 import com.kosherjava.zmanim.hebrewcalendar.JewishDate
+import com.ofirtal.shabbatalarm.location.Cities
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -66,6 +67,66 @@ class ZmanimCalculatorTest {
         // 29 Elul 5787 = the day before Rosh Hashana 5788
         val erevRoshHashana = JewishDate(5787, JewishDate.ELUL, 29).localDate
         assertTrue(ZmanType.CANDLE_LIGHTING in types(erevRoshHashana))
+    }
+
+    @Test
+    fun newYorkLightsCandles18MinutesBeforeSunset() {
+        val newYork = ZmanimCalculator(Cities.NEW_YORK).zmanimFor(friday)
+        val candles = newYork.first { it.type == ZmanType.CANDLE_LIGHTING }.time
+        val sunset = newYork.first { it.type == ZmanType.SUNSET }.time
+        assertEquals(Duration.ofMinutes(18), Duration.between(candles, sunset))
+    }
+
+    @Test
+    fun newYorkTimesAreInNewYorkTime() {
+        val sunrise = ZmanimCalculator(Cities.NEW_YORK).zmanimFor(wednesday)
+            .first { it.type == ZmanType.SUNRISE }.time
+        assertEquals(Cities.NEW_YORK.zoneId, sunrise.zone)
+    }
+
+    @Test
+    fun shavuotIsOneDayInIsraelAndTwoDaysAbroad() {
+        // Shavuot 5788: 6 Sivan is a Wednesday, 7 Sivan a Thursday (no Shabbat nearby).
+        val sixSivan = JewishDate(5788, JewishDate.SIVAN, 6).localDate
+        val sevenSivan = sixSivan.plusDays(1)
+        assertEquals(DayOfWeek.WEDNESDAY, sixSivan.dayOfWeek)
+
+        val jerusalem = ZmanimCalculator(Cities.JERUSALEM)
+        val newYork = ZmanimCalculator(Cities.NEW_YORK)
+
+        // In Israel, Shavuot ends after one day.
+        assertTrue(ZmanType.HAVDALAH in jerusalem.zmanimFor(sixSivan).map { it.type })
+        assertFalse(ZmanType.HAVDALAH in jerusalem.zmanimFor(sevenSivan).map { it.type })
+
+        // Abroad, there is a second day, so Havdalah is a day later.
+        assertFalse(ZmanType.HAVDALAH in newYork.zmanimFor(sixSivan).map { it.type })
+        assertTrue(ZmanType.HAVDALAH in newYork.zmanimFor(sevenSivan).map { it.type })
+    }
+
+    @Test
+    fun roundingDownDropsTheSeconds() {
+        val time = timeOf(friday, ZmanType.SUNSET).withHour(8).withMinute(47).withSecond(59)
+        assertEquals(LocalTime.of(8, 47), time.roundToMinute(up = false).toLocalTime())
+    }
+
+    @Test
+    fun roundingUpGoesToTheNextMinute() {
+        val time = timeOf(friday, ZmanType.SUNSET).withHour(17).withMinute(15).withSecond(1)
+        assertEquals(LocalTime.of(17, 16), time.roundToMinute(up = true).toLocalTime())
+    }
+
+    @Test
+    fun exactMinuteStaysTheSameWhenRoundingUp() {
+        val time = timeOf(friday, ZmanType.SUNSET).withHour(15).withMinute(57).withSecond(0).withNano(0)
+        assertEquals(LocalTime.of(15, 57), time.roundToMinute(up = true).toLocalTime())
+    }
+
+    @Test
+    fun latestShemaRoundsDownAndNightfallRoundsUp() {
+        assertFalse(ZmanType.SOF_ZMAN_SHMA.roundUp)
+        assertFalse(ZmanType.CANDLE_LIGHTING.roundUp)
+        assertTrue(ZmanType.TZAIS.roundUp)
+        assertTrue(ZmanType.HAVDALAH.roundUp)
     }
 
     @Test
