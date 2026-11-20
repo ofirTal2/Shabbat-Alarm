@@ -115,18 +115,18 @@
     <string name="zman_shabbat_ends_name">Shabbat ends</string>
     <string name="zman_holiday_ends_name">Holiday ends</string>
 
-    <!-- Zman explanations. A "halachic hour" is 1/12 of the time from sunrise to sunset. -->
-    <string name="zman_alos_explanation">The first light of dawn, when the sun is 16.1° below the horizon. Halachically, the day begins now.</string>
-    <string name="zman_sunrise_explanation">The sun rises over the horizon (calculated at sea level). The best time to start the Shacharit Amidah.</string>
-    <string name="zman_shma_explanation">The latest time to say the morning Shema: 3 halachic hours after sunrise, according to the GRA. A halachic hour is 1/12 of the daytime.</string>
-    <string name="zman_tfila_explanation">The latest time to pray Shacharit: 4 halachic hours after sunrise, according to the GRA.</string>
-    <string name="zman_chatzos_explanation">Halachic midday, exactly halfway between sunrise and sunset.</string>
-    <string name="zman_mincha_gedola_explanation">The earliest time to pray Mincha: half a halachic hour after midday.</string>
-    <string name="zman_mincha_ketana_explanation">The preferred time to pray Mincha: 2½ halachic hours before sunset.</string>
-    <string name="zman_plag_explanation">1¼ halachic hours before sunset. Some accept Shabbat or pray Maariv early from this time.</string>
+    <!-- Zman explanations: one short sentence each. -->
+    <string name="zman_alos_explanation">The first light of day, when the halachic day begins.</string>
+    <string name="zman_sunrise_explanation">The sun rises; the best time to start the Shacharit Amidah.</string>
+    <string name="zman_shma_explanation">The last time to say the morning Shema (GRA).</string>
+    <string name="zman_tfila_explanation">The last time to pray Shacharit (GRA).</string>
+    <string name="zman_chatzos_explanation">Exactly halfway between sunrise and sunset.</string>
+    <string name="zman_mincha_gedola_explanation">The earliest time to pray Mincha.</string>
+    <string name="zman_mincha_ketana_explanation">The preferred time to pray Mincha.</string>
+    <string name="zman_plag_explanation">From now, some start Shabbat or pray Maariv early.</string>
     <!-- %1$d = minutes before sunset, e.g. 40 -->
-    <string name="zman_candle_lighting_explanation">Light Shabbat or holiday candles by this time: %1$d minutes before sunset, the custom in this city.</string>
-    <string name="zman_sunset_explanation">The sun sets below the horizon (calculated at sea level). Pray Mincha before this time.</string>
-    <string name="zman_tzais_explanation">Three medium stars are visible, when the sun is 8.5° below the horizon. The new halachic day begins.</string>
-    <string name="zman_havdalah_explanation">Shabbat or the holiday ends at nightfall. Many communities wait longer. Follow your local custom.</string>
+    <string name="zman_candle_lighting_explanation">Light candles by this time, %1$d minutes before sunset.</string>
+    <string name="zman_sunset_explanation">The sun sets; pray Mincha before this time.</string>
+    <string name="zman_tzais_explanation">Three stars appear and the new Jewish day begins.</string>
+    <string name="zman_havdalah_explanation">Shabbat or the holiday is over; some communities wait longer.</string>
 </resources>

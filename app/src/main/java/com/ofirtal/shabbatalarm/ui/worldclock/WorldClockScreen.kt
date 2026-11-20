@@ -55,9 +55,13 @@ import com.ofirtal.shabbatalarm.ui.common.formatTime
 import com.ofirtal.shabbatalarm.ui.theme.ShabbatAlarmTheme
 import com.ofirtal.shabbatalarm.worldclock.CityTime
 import com.ofirtal.shabbatalarm.worldclock.DayDifference
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.ZoneId
+
+/** How long the "City removed · Undo" message stays: 5 seconds. */
+private const val UNDO_MESSAGE_MILLIS = 5_000L
 
 /** The World Clock tab. Gets its data from [WorldClockViewModel] and passes it to [WorldClockContent]. */
 @Composable
@@ -106,12 +110,20 @@ fun WorldClockContent(
         onRemoveCity(city)
         scope.launch {
             snackbarHostState.currentSnackbarData?.dismiss() // only one message at a time
+            // The built-in lengths are 4 seconds (Short) or 10 (Long), so for 5 seconds
+            // we show it with no time limit and close it ourselves after 5 seconds.
+            val timer = launch {
+                delay(UNDO_MESSAGE_MILLIS)
+                snackbarHostState.currentSnackbarData?.dismiss()
+            }
             val result = snackbarHostState.showSnackbar(
                 message = removedMessages.getValue(city),
                 actionLabel = undoLabel,
-                // Long = about 10 seconds, enough time to notice and tap "Undo".
-                duration = SnackbarDuration.Long,
+                duration = SnackbarDuration.Indefinite,
             )
+            // The message is gone (Undo tapped, or the 5 seconds passed): stop the timer.
+            // Important, so an old timer never closes a newer message.
+            timer.cancel()
             if (result == SnackbarResult.ActionPerformed) {
                 onRestoreCity(city, position)
             }
