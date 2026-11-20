@@ -1,3 +1,13 @@
 <resources>
     <string name="app_name">ShabbatAlarm</string>
+
+    <!-- Bottom navigation tab labels -->
+    <string name="tab_world_clock">World Clock</string>
+    <string name="tab_alarms">Alarms</string>
+    <string name="tab_zmanim">Zmanim</string>
+
+    <!-- Temporary placeholder text, shown until each screen is built -->
+    <string name="placeholder_world_clock">World clocks will appear here</string>
+    <string name="placeholder_alarms">Alarms will appear here</string>
+    <string name="placeholder_zmanim">Zmanim will appear here</string>
 </resources>

@@ -4,7 +4,10 @@ An Android alarm clock for Shabbat-observant Jews. Kotlin + Jetpack Compose, sin
 
 ## How to work with me (the developer)
 
-I'm a student and this project is how I learn Android. Please:
+I'm a student and a **beginner**. In my degree I've learned C++, Python, and Java, but I'm new to Kotlin and Android. This project is how I learn. Please:
+
+- **Explain in simple language.** Avoid jargon, or explain it the first time you use it. Add a short code example when it helps.
+- **Compare Kotlin to languages I know.** When you introduce a Kotlin concept, compare it to Java (or Python/C++) when that helps, e.g. "`data class` is like a Java class where `equals`, `hashCode` and `toString` are written for you."
 
 - **Plan before coding.** For anything bigger than a one-line fix, describe the plan (which files, which classes, why) and wait for my OK.
 - **Make small changes.** One feature or one step at a time, so each change builds and can be tested on its own. Prefer several small commits over one big one.
