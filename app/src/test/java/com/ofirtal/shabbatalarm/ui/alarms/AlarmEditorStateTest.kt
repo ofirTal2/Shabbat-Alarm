@@ -7,41 +7,44 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.DayOfWeek.SATURDAY
 import java.time.DayOfWeek.SUNDAY
+import java.time.LocalTime
 
 class AlarmEditorStateTest {
 
+    private fun stateAt(hour: Int, minute: Int = 0) = AlarmEditorState.newAt(LocalTime.of(hour, minute))
+
     @Test
-    fun newAlarmStartsWithTheAgreedDefaults() {
-        val state = AlarmEditorState()
+    fun newAlarmStartsAtTheGivenTimeWithOneExtraRing() {
+        val state = stateAt(15, 42)
         assertTrue(state.isNew)
-        assertEquals(7, state.hour)
-        assertEquals(0, state.minute)
+        assertEquals(15, state.hour)
+        assertEquals(42, state.minute)
         assertTrue(state.days.isEmpty())
         assertEquals(1, state.extraRings)
     }
 
     @Test
     fun tappingADayTwiceSelectsThenUnselectsIt() {
-        val selected = AlarmEditorState().withDayToggled(SUNDAY)
+        val selected = stateAt(7).withDayToggled(SUNDAY)
         assertTrue(SUNDAY in selected.days)
         assertFalse(SUNDAY in selected.withDayToggled(SUNDAY).days)
     }
 
     @Test
     fun labelIsLimitedInLength() {
-        val state = AlarmEditorState().withLabel("x".repeat(MAX_LABEL_LENGTH + 10))
+        val state = stateAt(7).withLabel("x".repeat(MAX_LABEL_LENGTH + 10))
         assertEquals(MAX_LABEL_LENGTH, state.label.length)
     }
 
     @Test
     fun savedLabelHasNoExtraSpaces() {
-        assertEquals("Shacharit", AlarmEditorState().withLabel("  Shacharit ").toAlarm().label)
+        assertEquals("Shacharit", stateAt(7).withLabel("  Shacharit ").toAlarm().label)
     }
 
     @Test
     fun extraRingsStayInRange() {
-        assertEquals(0, AlarmEditorState().withExtraRings(-1).extraRings)
-        assertEquals(MAX_EXTRA_RINGS, AlarmEditorState().withExtraRings(99).extraRings)
+        assertEquals(0, stateAt(7).withExtraRings(-1).extraRings)
+        assertEquals(MAX_EXTRA_RINGS, stateAt(7).withExtraRings(99).extraRings)
     }
 
     @Test

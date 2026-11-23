@@ -66,6 +66,19 @@ class SettingsRepositoryTest {
         assertEquals(true, repository.showAllZmanim.first())
     }
 
+    @Test
+    fun clockFormatFollowsThePhoneUntilChosen() = runBlocking {
+        assertEquals(null, repository.use24Hour.first())
+    }
+
+    @Test
+    fun clockFormatIsSaved() = runBlocking {
+        repository.setUse24Hour(true)
+        assertEquals(true, repository.use24Hour.first())
+        repository.setUse24Hour(false)
+        assertEquals(false, repository.use24Hour.first())
+    }
+
     private val newYork = WorldClockCities.byId("new_york")!!
     private val london = WorldClockCities.byId("london")!!
     private val tokyo = WorldClockCities.byId("tokyo")!!

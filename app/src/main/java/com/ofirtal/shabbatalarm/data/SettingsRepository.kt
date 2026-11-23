@@ -37,6 +37,7 @@ class SettingsRepository(private val dataStore: DataStore<Preferences>) {
         val SHOW_ALL_ZMANIM = booleanPreferencesKey("show_all_zmanim")
         // Saved as text with commas, e.g. "new_york,london", to keep the order.
         val WORLD_CLOCK_CITY_IDS = stringPreferencesKey("world_clock_city_ids")
+        val USE_24_HOUR = booleanPreferencesKey("use_24_hour")
     }
 
     /** All saved settings. If the file can't be read, use empty settings instead of crashing. */
@@ -57,6 +58,17 @@ class SettingsRepository(private val dataStore: DataStore<Preferences>) {
     /** Whether the Zmanim screen shows all zmanim or only the main ones. Default: main only. */
     val showAllZmanim: Flow<Boolean> = preferences.map { preferences ->
         preferences[Keys.SHOW_ALL_ZMANIM] ?: false
+    }
+
+    /** The user's clock format: true = 24h, false = 12h, null = not chosen, so follow the phone. */
+    val use24Hour: Flow<Boolean?> = preferences.map { preferences ->
+        preferences[Keys.USE_24_HOUR]
+    }
+
+    suspend fun setUse24Hour(use24Hour: Boolean) {
+        dataStore.edit { preferences ->
+            preferences[Keys.USE_24_HOUR] = use24Hour
+        }
     }
 
     /** The World Clock cities, in the order the user added them. */

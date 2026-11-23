@@ -22,6 +22,15 @@
     <string name="alarm_repeat">Repeat</string>
     <string name="alarm_label">Label</string>
     <string name="alarm_extra_rings">Extra rings on Shabbat</string>
+    <string name="alarm_quick_pick">Quick pick</string>
+    <string name="alarm_format_12">12h</string>
+    <string name="alarm_format_24">24h</string>
+    <string name="alarm_hours">Hours</string>
+    <string name="alarm_minutes">Minutes</string>
+    <string name="alarm_hour_up">Next hour</string>
+    <string name="alarm_hour_down">Previous hour</string>
+    <string name="alarm_minute_up">Next minute</string>
+    <string name="alarm_minute_down">Previous minute</string>
     <!-- %1$s = alarm time, e.g. "6:30 AM". For screen readers. -->
     <string name="alarm_switch_description">Alarm at %1$s</string>
     <string name="alarm_once">Once</string>

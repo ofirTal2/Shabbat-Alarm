@@ -55,14 +55,17 @@ fun AlarmsScreen(
 ) {
     val alarms by viewModel.alarms.collectAsStateWithLifecycle()
     val editor by viewModel.editor.collectAsStateWithLifecycle()
+    val zmanShortcuts by viewModel.zmanShortcuts.collectAsStateWithLifecycle()
 
     // The add/edit panel: shown only while there's something to edit.
     editor?.let { state ->
         AlarmEditorSheet(
             state = state,
+            shortcuts = zmanShortcuts,
             onChange = viewModel::updateEditor,
             onSave = viewModel::saveEditor,
             onDismiss = viewModel::closeEditor,
+            onUse24HourChange = viewModel::setUse24Hour,
         )
     }
 

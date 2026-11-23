@@ -76,7 +76,8 @@ How it works:
 Steps:
 - [x] **1. Saving alarms**: Room database with an `Alarm` table (time, days, label, on/off, extra rings)
 - [x] **2. Alarms list**: show alarms, on/off switch, swipe to delete with Undo
-- [x] **3. Add / edit an alarm**: clock dial, days, label, extra rings
+- [x] **3. Add / edit an alarm**: two flickable time axes, zmanim quick picks, days, label, extra rings
+- [x] 12h / 24h switch for the whole app
 - [ ] 4. Scheduling: AlarmManager, permissions, set again after restart
 - [ ] 5. Normal ringing: sound + full screen with Stop and Snooze
 - [ ] 6. Shabbat detection: "is it Shabbat or a holiday now?"

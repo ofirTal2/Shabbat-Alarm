@@ -2,6 +2,7 @@ package com.ofirtal.shabbatalarm.ui.alarms
 
 import com.ofirtal.shabbatalarm.data.alarm.Alarm
 import java.time.DayOfWeek
+import java.time.LocalTime
 
 /** The most extra Shabbat rings a user can choose. */
 const val MAX_EXTRA_RINGS = 3
@@ -14,17 +15,21 @@ const val MAX_LABEL_LENGTH = 30
  * It's kept apart from the saved alarm, so Cancel simply throws it away.
  *
  * @property id 0 = a new alarm. Otherwise, the alarm being edited.
+ * @property hour Always 0–23.
  */
 data class AlarmEditorState(
     val id: Long = 0,
-    val hour: Int = 7,
-    val minute: Int = 0,
+    val hour: Int,
+    val minute: Int,
     val days: Set<DayOfWeek> = emptySet(),
     val label: String = "",
     val extraRings: Int = Alarm.DEFAULT_EXTRA_RINGS,
 ) {
     val isNew: Boolean
         get() = id == 0L
+
+    fun withTime(time: LocalTime): AlarmEditorState =
+        copy(hour = time.hour, minute = time.minute)
 
     /** Tap a day: selects it, or unselects it if it was already selected. */
     fun withDayToggled(day: DayOfWeek): AlarmEditorState =
@@ -48,6 +53,9 @@ data class AlarmEditorState(
     )
 
     companion object {
+        /** Starts a new alarm at the given time (the current time, when the panel opens). */
+        fun newAt(time: LocalTime) = AlarmEditorState(hour = time.hour, minute = time.minute)
+
         /** Starts editing an existing alarm. */
         fun from(alarm: Alarm) = AlarmEditorState(
             id = alarm.id,
