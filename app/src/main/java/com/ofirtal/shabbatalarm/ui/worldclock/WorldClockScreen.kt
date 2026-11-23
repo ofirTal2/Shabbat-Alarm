@@ -1,6 +1,5 @@
 package com.ofirtal.shabbatalarm.ui.worldclock
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,15 +17,8 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.SnackbarResult
-import androidx.compose.material3.Surface
-import androidx.compose.material3.SwipeToDismissBox
-import androidx.compose.material3.SwipeToDismissBoxDefaults
-import androidx.compose.material3.SwipeToDismissBoxState
-import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -40,9 +32,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.CustomAccessibilityAction
-import androidx.compose.ui.semantics.customActions
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -50,18 +39,16 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ofirtal.shabbatalarm.R
 import com.ofirtal.shabbatalarm.location.WorldClockCities
 import com.ofirtal.shabbatalarm.location.WorldClockCity
+import com.ofirtal.shabbatalarm.ui.common.SwipeToRemove
 import com.ofirtal.shabbatalarm.ui.common.formatLongDate
 import com.ofirtal.shabbatalarm.ui.common.formatTime
+import com.ofirtal.shabbatalarm.ui.common.showWithUndo
 import com.ofirtal.shabbatalarm.ui.theme.ShabbatAlarmTheme
 import com.ofirtal.shabbatalarm.worldclock.CityTime
 import com.ofirtal.shabbatalarm.worldclock.DayDifference
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.ZoneId
-
-/** How long the "City removed · Undo" message stays: 5 seconds. */
-private const val UNDO_MESSAGE_MILLIS = 5_000L
 
 /** The World Clock tab. Gets its data from [WorldClockViewModel] and passes it to [WorldClockContent]. */
 @Composable
@@ -101,7 +88,7 @@ fun WorldClockContent(
     val scope = rememberCoroutineScope()
 
     // Texts are read here, because stringResource only works inside @Composable code.
-    val undoLabel = stringResource(R.string.world_clock_undo)
+    val undoLabel = stringResource(R.string.action_undo)
     val removedMessages = state.cities.associate { cityTime ->
         cityTime.city to stringResource(R.string.world_clock_city_removed, stringResource(cityTime.city.nameRes))
     }
@@ -109,22 +96,7 @@ fun WorldClockContent(
     fun removeWithUndo(city: WorldClockCity, position: Int) {
         onRemoveCity(city)
         scope.launch {
-            snackbarHostState.currentSnackbarData?.dismiss() // only one message at a time
-            // The built-in lengths are 4 seconds (Short) or 10 (Long), so for 5 seconds
-            // we show it with no time limit and close it ourselves after 5 seconds.
-            val timer = launch {
-                delay(UNDO_MESSAGE_MILLIS)
-                snackbarHostState.currentSnackbarData?.dismiss()
-            }
-            val result = snackbarHostState.showSnackbar(
-                message = removedMessages.getValue(city),
-                actionLabel = undoLabel,
-                duration = SnackbarDuration.Indefinite,
-            )
-            // The message is gone (Undo tapped, or the 5 seconds passed): stop the timer.
-            // Important, so an old timer never closes a newer message.
-            timer.cancel()
-            if (result == SnackbarResult.ActionPerformed) {
+            snackbarHostState.showWithUndo(removedMessages.getValue(city), undoLabel) {
                 onRestoreCity(city, position)
             }
         }
@@ -211,55 +183,6 @@ private fun PhoneTimeHeader(state: WorldClockUiState) {
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-    }
-}
-
-/**
- * Wraps a row so it can be swiped toward the start (left in English, right in Hebrew)
- * to remove it. A red background with a trash can shows while swiping.
- */
-@Composable
-private fun SwipeToRemove(
-    onRemove: () -> Unit,
-    modifier: Modifier = Modifier,
-    content: @Composable () -> Unit,
-) {
-    // Plain `remember`, not rememberSwipeToDismissBoxState() (which uses rememberSaveable).
-    // The saveable version remembered "this row was swiped away", so when the same city
-    // was added back (or restored by Undo) it removed itself again right away.
-    val positionalThreshold = SwipeToDismissBoxDefaults.positionalThreshold
-    val swipeState = remember {
-        SwipeToDismissBoxState(SwipeToDismissBoxValue.Settled, positionalThreshold)
-    }
-    val removeLabel = stringResource(R.string.world_clock_remove_city)
-
-    SwipeToDismissBox(
-        state = swipeState,
-        // Only "end to start" (right → left in English). Swiping the other way does nothing.
-        enableDismissFromStartToEnd = false,
-        onDismiss = { onRemove() },
-        backgroundContent = {
-            Box(
-                contentAlignment = Alignment.CenterEnd,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(MaterialTheme.colorScheme.errorContainer)
-                    .padding(horizontal = 24.dp),
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_delete),
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onErrorContainer,
-                )
-            }
-        },
-        // Screen readers can't swipe, so they get a "Remove" action instead.
-        modifier = modifier.semantics {
-            customActions = listOf(CustomAccessibilityAction(removeLabel) { onRemove(); true })
-        },
-    ) {
-        // Surface = a plain background, so the red layer only shows where the row moved away.
-        Surface { content() }
     }
 }
 

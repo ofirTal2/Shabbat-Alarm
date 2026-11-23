@@ -90,6 +90,15 @@ class AlarmRepositoryTest {
     }
 
     @Test
+    fun undoBringsBackTheSameAlarm() = runBlocking {
+        val saved = repository.add(Alarm(hour = 6, minute = 30, label = "Shacharit"))
+        repository.delete(saved)
+        val restored = repository.add(saved)
+        assertEquals(saved, restored)
+        assertEquals(saved, repository.getById(saved.id))
+    }
+
+    @Test
     fun onlyEnabledAlarmsAreReturnedForRescheduling() = runBlocking {
         val on = repository.add(Alarm(hour = 6, minute = 30))
         val off = repository.add(Alarm(hour = 7, minute = 0, enabled = false))

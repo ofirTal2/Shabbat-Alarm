@@ -6,8 +6,24 @@
     <string name="tab_alarms">Alarms</string>
     <string name="tab_zmanim">Zmanim</string>
 
-    <!-- Temporary placeholder text, shown until each screen is built -->
-    <string name="placeholder_alarms">Alarms will appear here</string>
+    <!-- Shared actions -->
+    <string name="action_remove">Remove</string>
+    <string name="action_undo">Undo</string>
+
+    <!-- Alarms screen -->
+    <string name="alarms_title">Alarms</string>
+    <string name="alarms_empty">No alarms yet</string>
+    <string name="alarm_deleted">Alarm deleted</string>
+    <!-- %1$s = alarm time, e.g. "6:30 AM". For screen readers. -->
+    <string name="alarm_switch_description">Alarm at %1$s</string>
+    <string name="alarm_once">Once</string>
+    <string name="alarm_every_day">Every day</string>
+    <!-- %1$s = first day, %2$s = last day. e.g. "Sun–Thu" -->
+    <string name="alarm_days_range">%1$s–%2$s</string>
+    <!-- Between days in a list, e.g. "Sun, Tue, Fri" -->
+    <string name="alarm_days_separator">", "</string>
+    <!-- %1$s = days, %2$s = label. e.g. "Sun–Thu · Shacharit" -->
+    <string name="alarm_days_and_label">%1$s · %2$s</string>
 
     <!-- City names (Israel) -->
     <string name="city_jerusalem">Jerusalem</string>
@@ -55,12 +71,10 @@
     <!-- World Clock screen -->
     <string name="world_clock_title">World Clock</string>
     <string name="world_clock_add_city">Add city</string>
-    <string name="world_clock_remove_city">Remove</string>
     <string name="world_clock_empty">Tap + to add a city</string>
     <string name="world_clock_all_added">All cities are already added</string>
     <!-- %1$s = city name -->
     <string name="world_clock_city_removed">%1$s removed</string>
-    <string name="world_clock_undo">Undo</string>
     <!-- Day compared to the phone's day -->
     <string name="world_clock_today">Today</string>
     <string name="world_clock_tomorrow">Tomorrow</string>
