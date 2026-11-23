@@ -78,11 +78,13 @@ Steps:
 - [x] **2. Alarms list**: show alarms, on/off switch, swipe to delete with Undo
 - [x] **3. Add / edit an alarm**: two flickable time axes, zmanim quick picks, days, label, extra rings
 - [x] 12h / 24h switch for the whole app
+- [x] Clean panel: Label, Sound, Ring length and Snooze rows, saved per alarm
+- [ ] **Next: Edit mode** on the Alarms page: select many alarms and delete them together
 - [ ] 4. Scheduling: AlarmManager, permissions, set again after restart
 - [ ] 5. Normal ringing: sound + full screen with Stop and Snooze
 - [ ] 6. Shabbat detection: "is it Shabbat or a holiday now?"
 - [ ] 7. No-touch ringing: 30 seconds, stops by itself, extra rings
-- [ ] 8. Manual no-touch switch + settings (ring length, snooze length, number of snoozes)
+- [ ] 8. Manual no-touch switch + snooze length setting
 
 ## 🧪 Tests
 - [x] Unit tests for times, Shabbat, holidays, 2nd day abroad, cities, saving, rounding and the main list

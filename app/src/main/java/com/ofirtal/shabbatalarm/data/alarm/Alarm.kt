@@ -1,5 +1,6 @@
 package com.ofirtal.shabbatalarm.data.alarm
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import java.time.DayOfWeek
@@ -22,10 +23,14 @@ data class Alarm(
     val label: String = "",
     val enabled: Boolean = true,
     /**
-     * No-touch mode (Shabbat / holidays): how many more times it rings by itself,
-     * 5 minutes apart, after the first ring. 0 = rings only once.
+     * Snooze: how many more times it can ring, 5 minutes apart. 0 = off.
+     * Regular days: how many times Snooze can be pressed. Shabbat / holidays: it rings again by itself.
      */
     val extraRings: Int = DEFAULT_EXTRA_RINGS,
+    /** No-touch mode: how many seconds each ring lasts before it stops by itself. */
+    @ColumnInfo(defaultValue = "30") val ringSeconds: Int = DEFAULT_RING_SECONDS,
+    /** The chosen alarm sound, as an Android address (URI). null = the phone's default alarm. */
+    val soundUri: String? = null,
 ) {
     /** The time as one value. No backing field, so Room doesn't make it a column. */
     val time: LocalTime
@@ -36,5 +41,6 @@ data class Alarm(
 
     companion object {
         const val DEFAULT_EXTRA_RINGS = 1
+        const val DEFAULT_RING_SECONDS = 30
     }
 }

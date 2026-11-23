@@ -19,10 +19,21 @@
     <string name="alarm_add">Add alarm</string>
     <string name="alarm_new">New alarm</string>
     <string name="alarm_edit">Edit alarm</string>
-    <string name="alarm_repeat">Repeat</string>
     <string name="alarm_label">Label</string>
-    <string name="alarm_extra_rings">Extra rings on Shabbat</string>
-    <string name="alarm_quick_pick">Quick pick</string>
+    <string name="alarm_none">None</string>
+    <string name="alarm_sound">Sound</string>
+    <string name="alarm_sound_default">Default</string>
+    <string name="alarm_ring_length">Ring length</string>
+    <string name="alarm_snooze">Snooze</string>
+    <string name="alarm_off">Off</string>
+    <!-- e.g. "30 sec" -->
+    <string name="alarm_seconds_value">%1$d sec</string>
+    <!-- e.g. "2 min" -->
+    <string name="alarm_minutes_value">%1$d min</string>
+    <plurals name="alarm_times">
+        <item quantity="one">%d time</item>
+        <item quantity="other">%d times</item>
+    </plurals>
     <string name="alarm_format_12">12h</string>
     <string name="alarm_format_24">24h</string>
     <string name="alarm_hours">Hours</string>

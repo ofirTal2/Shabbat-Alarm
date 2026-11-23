@@ -10,6 +10,9 @@ const val MAX_EXTRA_RINGS = 3
 /** The longest label allowed, so it fits nicely in the list. */
 const val MAX_LABEL_LENGTH = 30
 
+/** The ring lengths a user can choose, in seconds. */
+val RING_LENGTH_OPTIONS = listOf(15, 30, 60, 120)
+
 /**
  * What the user is filling in, in the add/edit panel.
  * It's kept apart from the saved alarm, so Cancel simply throws it away.
@@ -24,6 +27,8 @@ data class AlarmEditorState(
     val days: Set<DayOfWeek> = emptySet(),
     val label: String = "",
     val extraRings: Int = Alarm.DEFAULT_EXTRA_RINGS,
+    val ringSeconds: Int = Alarm.DEFAULT_RING_SECONDS,
+    val soundUri: String? = null,
 ) {
     val isNew: Boolean
         get() = id == 0L
@@ -50,6 +55,8 @@ data class AlarmEditorState(
         label = label.trim(),
         enabled = true,
         extraRings = extraRings,
+        ringSeconds = ringSeconds,
+        soundUri = soundUri,
     )
 
     companion object {
@@ -64,6 +71,8 @@ data class AlarmEditorState(
             days = alarm.days,
             label = alarm.label,
             extraRings = alarm.extraRings,
+            ringSeconds = alarm.ringSeconds,
+            soundUri = alarm.soundUri,
         )
     }
 }

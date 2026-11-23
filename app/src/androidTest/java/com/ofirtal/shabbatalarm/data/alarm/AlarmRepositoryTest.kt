@@ -5,6 +5,7 @@ import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.ofirtal.shabbatalarm.data.AppDatabase
+import com.ofirtal.shabbatalarm.data.MIGRATION_1_2
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -87,6 +88,44 @@ class AlarmRepositoryTest {
         val saved = repository.add(Alarm(hour = 6, minute = 30))
         repository.delete(saved)
         assertNull(repository.getById(saved.id))
+    }
+
+    @Test
+    fun ringLengthAndSoundAreSaved() = runBlocking {
+        val saved = repository.add(Alarm(hour = 6, minute = 30, ringSeconds = 60, soundUri = "content://sound/1"))
+        val read = repository.getById(saved.id)
+        assertEquals(60, read?.ringSeconds)
+        assertEquals("content://sound/1", read?.soundUri)
+    }
+
+    @Test
+    fun oldDatabaseKeepsItsAlarmsAfterTheUpdate() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val name = "migration_test.db"
+        context.deleteDatabase(name)
+
+        // Build a database exactly as version 1 of the app made it, with one alarm.
+        context.openOrCreateDatabase(name, Context.MODE_PRIVATE, null).use { old ->
+            old.execSQL(
+                "CREATE TABLE alarms (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, hour INTEGER NOT NULL, " +
+                    "minute INTEGER NOT NULL, days INTEGER NOT NULL, label TEXT NOT NULL, " +
+                    "enabled INTEGER NOT NULL, extraRings INTEGER NOT NULL)",
+            )
+            old.execSQL("INSERT INTO alarms VALUES (7, 6, 30, 79, 'Shacharit', 1, 2)")
+            old.version = 1
+        }
+
+        val updated = Room.databaseBuilder(context, AppDatabase::class.java, name)
+            .addMigrations(MIGRATION_1_2)
+            .build()
+        val alarm = updated.alarmDao().getById(7)
+        updated.close()
+        context.deleteDatabase(name)
+
+        assertEquals("Shacharit", alarm?.label)
+        assertEquals(2, alarm?.extraRings)
+        assertEquals(30, alarm?.ringSeconds)
+        assertNull(alarm?.soundUri)
     }
 
     @Test

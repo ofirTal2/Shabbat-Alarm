@@ -21,6 +21,8 @@ class AlarmEditorStateTest {
         assertEquals(42, state.minute)
         assertTrue(state.days.isEmpty())
         assertEquals(1, state.extraRings)
+        assertEquals(30, state.ringSeconds)
+        assertEquals(null, state.soundUri)
     }
 
     @Test
@@ -49,7 +51,10 @@ class AlarmEditorStateTest {
 
     @Test
     fun editingKeepsTheAlarmsDetails() {
-        val alarm = Alarm(id = 5, hour = 8, minute = 15, days = setOf(SATURDAY), label = "Shabbat", extraRings = 2)
+        val alarm = Alarm(
+            id = 5, hour = 8, minute = 15, days = setOf(SATURDAY), label = "Shabbat",
+            extraRings = 2, ringSeconds = 60, soundUri = "content://sound/1",
+        )
         val state = AlarmEditorState.from(alarm)
         assertFalse(state.isNew)
         assertEquals(alarm, state.toAlarm())
