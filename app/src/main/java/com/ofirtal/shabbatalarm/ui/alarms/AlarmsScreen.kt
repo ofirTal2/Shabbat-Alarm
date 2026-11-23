@@ -1,7 +1,9 @@
 package com.ofirtal.shabbatalarm.ui.alarms
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -10,7 +12,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -23,6 +27,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -49,11 +54,24 @@ fun AlarmsScreen(
     viewModel: AlarmsViewModel = viewModel(factory = AlarmsViewModel.Factory),
 ) {
     val alarms by viewModel.alarms.collectAsStateWithLifecycle()
+    val editor by viewModel.editor.collectAsStateWithLifecycle()
+
+    // The add/edit panel: shown only while there's something to edit.
+    editor?.let { state ->
+        AlarmEditorSheet(
+            state = state,
+            onChange = viewModel::updateEditor,
+            onSave = viewModel::saveEditor,
+            onDismiss = viewModel::closeEditor,
+        )
+    }
 
     // null for a moment while the database loads; show nothing until then.
     alarms?.let { list ->
         AlarmsContent(
             alarms = list,
+            onAdd = viewModel::startNewAlarm,
+            onEdit = viewModel::startEditing,
             onEnabledChange = viewModel::setEnabled,
             onDelete = viewModel::delete,
             onRestore = viewModel::restore,
@@ -66,6 +84,8 @@ fun AlarmsScreen(
 @Composable
 fun AlarmsContent(
     alarms: List<Alarm>,
+    onAdd: () -> Unit,
+    onEdit: (Alarm) -> Unit,
     onEnabledChange: (Alarm, Boolean) -> Unit,
     onDelete: (Alarm) -> Unit,
     onRestore: (Alarm) -> Unit,
@@ -77,7 +97,11 @@ fun AlarmsContent(
     val undoLabel = stringResource(R.string.action_undo)
 
     Box(modifier = modifier.fillMaxSize()) {
-        LazyColumn(modifier = Modifier.fillMaxSize()) {
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            // Space at the bottom so the + button never covers the last alarm.
+            contentPadding = PaddingValues(bottom = 96.dp),
+        ) {
             item {
                 Text(
                     text = stringResource(R.string.alarms_title),
@@ -107,21 +131,39 @@ fun AlarmsContent(
                     },
                     modifier = Modifier.animateItem(),
                 ) {
-                    AlarmRow(alarm, onEnabledChange = { enabled -> onEnabledChange(alarm, enabled) })
+                    AlarmRow(
+                        alarm = alarm,
+                        onClick = { onEdit(alarm) },
+                        onEnabledChange = { enabled -> onEnabledChange(alarm, enabled) },
+                    )
                 }
                 HorizontalDivider()
             }
         }
 
+        FloatingActionButton(
+            onClick = onAdd,
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(16.dp),
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.ic_add),
+                contentDescription = stringResource(R.string.alarm_add),
+            )
+        }
+
         SnackbarHost(
             hostState = snackbarHostState,
-            modifier = Modifier.align(Alignment.BottomCenter),
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(bottom = 80.dp), // above the + button
         )
     }
 }
 
 @Composable
-private fun AlarmRow(alarm: Alarm, onEnabledChange: (Boolean) -> Unit) {
+private fun AlarmRow(alarm: Alarm, onClick: () -> Unit, onEnabledChange: (Boolean) -> Unit) {
     val time = formatTime(alarm.time)
     val switchDescription = stringResource(R.string.alarm_switch_description, time)
     // Alarms that are off look faded.
@@ -135,6 +177,7 @@ private fun AlarmRow(alarm: Alarm, onEnabledChange: (Boolean) -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
+            .clickable(onClickLabel = stringResource(R.string.alarm_edit), onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 12.dp),
     ) {
         Column(modifier = Modifier.weight(1f)) {
@@ -207,6 +250,8 @@ private fun AlarmsContentPreview() {
                 Alarm(id = 2, hour = 8, minute = 0, days = setOf(DayOfWeek.SATURDAY), enabled = false),
                 Alarm(id = 3, hour = 14, minute = 0),
             ),
+            onAdd = {},
+            onEdit = {},
             onEnabledChange = { _, _ -> },
             onDelete = {},
             onRestore = {},
@@ -220,6 +265,8 @@ private fun AlarmsContentEmptyPreview() {
     ShabbatAlarmTheme {
         AlarmsContent(
             alarms = emptyList(),
+            onAdd = {},
+            onEdit = {},
             onEnabledChange = { _, _ -> },
             onDelete = {},
             onRestore = {},

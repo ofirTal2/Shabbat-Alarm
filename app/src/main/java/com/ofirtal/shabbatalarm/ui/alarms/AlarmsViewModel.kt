@@ -8,8 +8,10 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.ofirtal.shabbatalarm.data.AppDatabase
 import com.ofirtal.shabbatalarm.data.alarm.Alarm
 import com.ofirtal.shabbatalarm.data.alarm.AlarmRepository
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -22,6 +24,35 @@ class AlarmsViewModel(private val repository: AlarmRepository) : ViewModel() {
         started = SharingStarted.WhileSubscribed(5_000),
         initialValue = null,
     )
+
+    // The add/edit panel's data. Kept here so it survives rotating the phone.
+    // null = the panel is closed.
+    private val _editor = MutableStateFlow<AlarmEditorState?>(null)
+    val editor: StateFlow<AlarmEditorState?> = _editor.asStateFlow()
+
+    fun startNewAlarm() {
+        _editor.value = AlarmEditorState()
+    }
+
+    fun startEditing(alarm: Alarm) {
+        _editor.value = AlarmEditorState.from(alarm)
+    }
+
+    fun updateEditor(state: AlarmEditorState) {
+        _editor.value = state
+    }
+
+    fun closeEditor() {
+        _editor.value = null
+    }
+
+    /** Saves a new alarm, or the changes to an existing one, and closes the panel. */
+    fun saveEditor(state: AlarmEditorState) {
+        _editor.value = null
+        viewModelScope.launch {
+            if (state.isNew) repository.add(state.toAlarm()) else repository.update(state.toAlarm())
+        }
+    }
 
     fun setEnabled(alarm: Alarm, enabled: Boolean) {
         viewModelScope.launch { repository.setEnabled(alarm, enabled) }
