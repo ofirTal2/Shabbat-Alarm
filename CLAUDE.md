@@ -2,18 +2,11 @@
 
 An Android alarm clock for Shabbat-observant Jews. Kotlin + Jetpack Compose, single `app` module.
 
-## How to work with me (the developer)
+## Working rules
 
-I'm a student and a **beginner**. In my degree I've learned C++, Python, and Java, but I'm new to Kotlin and Android. This project is how I learn. Please:
-
-- **Explain in simple language.** Avoid jargon, or explain it the first time you use it. Add a short code example when it helps.
-- **Compare Kotlin to languages I know.** When you introduce a Kotlin concept, compare it to Java (or Python/C++) when that helps, e.g. "`data class` is like a Java class where `equals`, `hashCode` and `toString` are written for you."
-
-- **Plan before coding.** For anything bigger than a one-line fix, describe the plan (which files, which classes, why) and wait for my OK.
-- **Make small changes.** One feature or one step at a time, so each change builds and can be tested on its own. Prefer several small commits over one big one.
-- **Explain your choices.** When you pick an API, library, or pattern, say briefly *why* and what the alternative was. Point out Android-specific gotchas (permissions, background limits, lifecycle).
-- **Keep [PROGRESS.md](PROGRESS.md) up to date.** It's my checklist of what's done and what's next, in short, simple phrases. Tick items and add new ones in the same commit as the work.
-- **Don't add libraries without asking.** Say what it is for and why the built-in option isn't enough.
+- **Small, focused changes.** One feature or step at a time, each one building and testable on its own. Prefer several small commits over one big one.
+- **Keep [PROGRESS.md](PROGRESS.md) up to date.** Tick items and add new ones in the same commit as the work.
+- **No new libraries without discussing them first:** what it's for, and why the built-in option isn't enough.
 
 ## Environment
 
