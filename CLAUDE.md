@@ -34,9 +34,11 @@ Bottom navigation with three tabs (a fourth **Calendar** tab may be added later 
 ## Libraries and key decisions
 
 - **KosherJava Zmanim** (`com.kosherjava:zmanim`, from Maven Central) for all zmanim and the Jewish calendar. Do not hand-roll astronomical or calendar calculations.
-  - `ComplexZmanimCalendar` + `GeoLocation` for times (candle lighting, tzais/Havdalah, sunrise, etc.).
+  - `ZmanimCalendar` + `GeoLocation` for times (candle lighting, tzais/Havdalah, sunrise, etc.). Version 3.x returns `java.time.Instant`.
   - `JewishCalendar` for Shabbat/Yom Tov detection (e.g. `isAssurBemelacha()`, `hasCandleLighting()`); respect the Israel vs. diaspora setting (`inIsrael`).
   - Check Maven Central for the current version before adding it.
+- **Storage:** Room for alarms (`data/alarm`, with migrations when the table changes) and DataStore for settings (`SettingsRepository`). Screens read data through a ViewModel exposing a `StateFlow`.
+- **Per-alarm settings:** time, repeat days, label, sound, ring length (no-touch) and snooze count. Snooze count = Snooze presses on normal days, automatic re-rings 5 minutes apart in no-touch mode.
 - **Alarm scheduling:** `AlarmManager.setAlarmClock()` (exact, works in Doze, shows the alarm icon). Needs exact-alarm permission handling on newer Android versions.
 - **Ringing:** a foreground service plays the sound. Normal mode shows a full-screen-intent activity; no-touch mode does not wake the screen and stops the service after the configured duration.
 - **Reboot:** alarms must be rescheduled after boot (`BOOT_COMPLETED` receiver).
@@ -46,10 +48,12 @@ Bottom navigation with three tabs (a fourth **Calendar** tab may be added later 
 - **No hard-coded user-facing text.** Every string goes in `res/values/strings.xml` and is read with `stringResource(...)` / `getString(...)`. The app is English now; Hebrew (`values-iw`) will be added later.
 - **English text is for non-Hebrew speakers.** Use the common English wording that English-speaking Jews use (e.g. "Candle lighting", "Shabbat ends", "Midday (Chatzot)"), not transliterated Israeli Hebrew ("Knisat Shabbat"). Add a Hebrew term in brackets only where English speakers commonly use it. The Hebrew wording (כניסת שבת, יציאת שבת…) goes in the Hebrew version. When the Hebrew version needs different words for cases that are the same in English, keep separate string keys anyway.
 - **RTL-ready layouts.** `android:supportsRtl="true"` is already set. In Compose use `start`/`end` (never `left`/`right`) for padding and alignment, and use `AutoMirrored` icons for directional icons (arrows, back).
-- Format times and dates with locale-aware APIs (`java.time` + `DateTimeFormatter.ofLocalizedTime`), not hand-built strings.
+- Format times and dates with the shared helpers in `ui/common/TimeFormat.kt` (`formatTime`, `formatLongDate`). They are locale-aware and follow the app's 12h/24h choice (`LocalUse24Hour`), falling back to the phone's setting.
 - Keep halachic/calendar logic out of composables — put it in plain Kotlin classes so it can be unit-tested with JUnit (`app/src/test`).
-- Suggested package layout as the app grows (create folders only when needed):
-  - `ui/` — Compose screens per tab (`ui/alarms`, `ui/zmanim`, `ui/worldclock`) and `ui/theme`.
-  - `alarm/` — scheduling, receivers, ringing service.
+- Package layout:
+  - `ui/` — Compose screens per tab (`ui/alarms`, `ui/zmanim`, `ui/worldclock`), shared UI in `ui/common`, and `ui/theme`.
+  - `alarm/` — alarm logic (repeat days, zmanim quick picks); later scheduling, receivers, ringing service.
   - `zmanim/` — wrappers around KosherJava (zmanim + "is it Shabbat/Yom Tov now?").
+  - `location/` — built-in cities for zmanim and the World Clock.
+  - `worldclock/` — time-difference logic.
   - `data/` — storage of alarms and settings.

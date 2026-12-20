@@ -15,7 +15,8 @@ On regular days it works like a normal alarm, with **Stop** and **Snooze**. On *
 - **Kotlin** and **Jetpack Compose** (Material 3)
 - **Android**, minimum Android 8.0 (API 26)
 - [KosherJava Zmanim](https://github.com/KosherJava/zmanim) for zmanim and the Jewish calendar
-- Jetpack DataStore for settings, and ViewModel for screen data
+- Room (SQLite) for alarms, Jetpack DataStore for settings, and ViewModel for screen data
+- JUnit unit tests and instrumented tests on the emulator
 - The app is in English. All text is in `strings.xml`, and the layouts support right-to-left (RTL) so Hebrew can be added later.
 
 ## How to run
@@ -38,12 +39,16 @@ On regular days it works like a normal alarm, with **Stop** and **Snooze**. On *
 - [x] Main zmanim by default, with a "Show all zmanim" button
 - [x] City picker with 12 built-in cities in Israel and abroad (2nd day of Yom Tov outside Israel), remembered between launches
 - [x] World Clock: 26 cities, live time and difference from your phone, add with +, swipe left to remove (with Undo)
+- [x] Alarms list: on/off switch, swipe left to delete (with Undo)
+- [x] Add and edit alarms: flickable hour and minute axes, zmanim quick picks, repeat days, label, sound, ring length and snooze
+- [x] 12h / 24h switch for the whole app
 
 **Planned**
+- [ ] Select and delete many alarms at once
+- [ ] Alarms ring on time, with Stop and Snooze
+- [ ] Automatic no-touch mode on Shabbat and holidays, plus a manual toggle
 - [ ] Setting to change the candle-lighting minutes
 - [ ] Use the phone's GPS location for zmanim
-- [ ] Alarms: add, edit, enable and disable; ringing with Stop and Snooze
-- [ ] Automatic no-touch mode on Shabbat and holidays, plus a manual toggle
 - [ ] Custom colors and theme
 - [ ] Hebrew translation
 - [ ] Calendar tab

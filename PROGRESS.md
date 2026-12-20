@@ -5,8 +5,9 @@ A simple checklist of everything done so far, and what's next.
 ## 🛠️ Setup
 - [x] Looked at the empty Android Studio project
 - [x] Wrote **CLAUDE.md**: notes for Claude about the app and how I learn
-- [x] Connected the folder to GitHub (private repo)
+- [x] Connected the folder to GitHub
 - [x] Wrote **README.md**
+- [x] Made the repo **public**, with my email hidden and personal notes kept off GitHub
 
 ## 📱 Bottom navigation (3 tabs)
 - [x] 3 tab icons: clock, alarm, sunrise
@@ -50,7 +51,7 @@ A simple checklist of everything done so far, and what's next.
 - [x] List of names + times
 - [x] Tap a row → its explanation opens
 - [x] **Safe rounding**: "latest" times round down, "earliest" times round up
-- [x] 12-hour / 24-hour, following the phone's setting
+- [x] 12-hour / 24-hour, following my choice (or the phone's setting)
 - [x] Names in **plain English** ("Candle lighting", "Shabbat ends", "Midday (Chatzot)")
 - [x] Main zmanim only, with a **"Show all zmanim"** button
 - [x] The app remembers "show all"
@@ -70,8 +71,8 @@ A simple checklist of everything done so far, and what's next.
 ## ⏰ Alarms
 How it works:
 - Normal day: rings until you press **Stop** or **Snooze** (5 min)
-- Shabbat / holiday (no-touch): rings **30 seconds** and stops by itself, no buttons, screen off
-- No-touch: rings **once more by itself 5 minutes later** (1 extra ring by default, changeable per alarm)
+- Shabbat / holiday (no-touch): rings for the **ring length** (30 sec by default) and stops by itself, no buttons, screen off
+- **Snooze** (1 time by default, per alarm): on a normal day, how many times you can press Snooze; on Shabbat, how many times it rings again by itself, 5 minutes apart
 
 Steps:
 - [x] **1. Saving alarms**: Room database with an `Alarm` table (time, days, label, on/off, extra rings)
@@ -89,7 +90,8 @@ Steps:
 ## 🧪 Tests
 - [x] Unit tests for times, Shabbat, holidays, 2nd day abroad, cities, saving, rounding and the main list
 - [x] Unit tests for World Clock: time differences, daylight saving, saving the list, Undo
-- [x] Emulator tests for the alarms database (add, edit, delete, sort, on/off)
+- [x] Emulator tests for the alarms database (add, edit, delete, sort, on/off, updating old databases)
+- [x] Unit tests for the alarm panel and the zmanim quick picks
 
 ## 🔮 Later
 - [ ] Setting to change the candle-lighting minutes
