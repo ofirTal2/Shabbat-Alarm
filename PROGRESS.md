@@ -3,24 +3,19 @@
 A simple checklist of everything done so far, and what's next.
 
 ## 🛠️ Setup
-- [x] Looked at the empty Android Studio project
-- [x] Wrote **CLAUDE.md**: notes for Claude about the app and how I learn
-- [x] Connected the folder to GitHub
-- [x] Wrote **README.md**
-- [x] Made the repo **public**, with my email hidden and personal notes kept off GitHub
+- [x] Android project and GitHub repo
 
 ## 📱 Bottom navigation (3 tabs)
 - [x] 3 tab icons: clock, alarm, sunrise
 - [x] Tab names in `strings.xml`
 - [x] `AppTab` list: World Clock, Alarms, Zmanim
-- [x] An empty screen for each tab
 - [x] The bottom bar
 - [x] The app opens on **Alarms**
 - [x] Rotating the phone keeps the same tab
 - [x] Back → Alarms → exit
 - [x] The bar flips in Hebrew (RTL)
 
-## 🌅 Zmanim: the "brain"
+## 🌅 Zmanim calculator
 - [x] Added the **KosherJava** library
 - [x] `ZmanimCalculator`: gives the day's times
 - [x] GRA opinion for Shema and Shacharit
@@ -40,8 +35,6 @@ A simple checklist of everything done so far, and what's next.
 - [x] Unknown city → Jerusalem (no crash)
 
 ## 🧠 ViewModel
-- [x] Added the **ViewModel** libraries
-- [x] Updated the lifecycle libraries to 2.11.0
 - [x] `ZmanimViewModel`: prepares the data for the screen
 - [x] "Today" is today in the **city's** time zone
 
@@ -51,7 +44,7 @@ A simple checklist of everything done so far, and what's next.
 - [x] List of names + times
 - [x] Tap a row → its explanation opens
 - [x] **Safe rounding**: "latest" times round down, "earliest" times round up
-- [x] 12-hour / 24-hour, following my choice (or the phone's setting)
+- [x] 12-hour / 24-hour, following the user's choice (or the phone's setting)
 - [x] Names in **plain English** ("Candle lighting", "Shabbat ends", "Midday (Chatzot)")
 - [x] Main zmanim only, with a **"Show all zmanim"** button
 - [x] The app remembers "show all"
