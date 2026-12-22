@@ -33,14 +33,12 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun alarmDao(): AlarmDao
 
     companion object {
-        // @Volatile: every thread sees the newest value (same as Java's `volatile`).
         @Volatile
         private var instance: AppDatabase? = null
 
         /**
          * The one database for the whole app (a "singleton").
-         * Opening a database is slow, so we open it once and share it.
-         * synchronized = only one thread can create it at a time (same as Java's `synchronized`).
+         * Opening a database is slow, so it is opened once, thread-safely, and shared.
          */
         fun getInstance(context: Context): AppDatabase =
             instance ?: synchronized(this) {

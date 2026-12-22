@@ -6,8 +6,8 @@ import kotlinx.coroutines.flow.Flow
  * Saves and reads alarms.
  *
  * The rest of the app talks to this class, not to Room directly (like SettingsRepository).
- * Later (step 4) this is also where alarms get scheduled in Android's AlarmManager,
- * so saving an alarm and setting it in the phone always happen together.
+ * Scheduling with AlarmManager will also go here, so saving an alarm and
+ * setting it on the phone always happen together.
  */
 class AlarmRepository(private val dao: AlarmDao) {
 
